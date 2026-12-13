@@ -19,9 +19,6 @@ library(stringr)
 library(calendar)
 library(flextable)
 
-# which semester is current (edit R/current_semester.R each semester)
-source("R/current_semester.R")
-
 # general functions -------------------------------------------------------
 
 # Define a custom function to add ordinal suffix to days
@@ -51,6 +48,19 @@ formatted_date <- function(date) {
 
 # Safe NA -> ""
 nz <- function(x) ifelse(is.na(x), "", x)
+
+# create the csv for the current semester (data/current_timetable.csv), used by
+# index.qmd, timetable.qmd and the calendar. The current semester is chosen at
+# the top of R/build.R.
+create_current_timetable_csv <- function(excel_sheet, semester_label,
+                                         excel_path = "data/MACSI seminar series.xlsx",
+                                         output_file = "data/current_timetable.csv"){
+  create_timetable_csv(output_file, excel_sheet, excel_path)
+  read_csv(output_file, show_col_types = FALSE,
+           col_types = cols(.default = col_character())) |>
+    mutate(semester_label = semester_label) |>
+    write_csv(output_file)
+}
 
 # create each pages csv from the excel spread sheet
 create_timetable_csv <- function(output_file = "data/AY25-26_sem_1_timetable.csv", 
@@ -218,7 +228,7 @@ create_icons_and_links <- function(seminars_pre, i){
 # description with the speaker, host, title, abstract (if there is one) and
 # links. Open slots (presenter "Open") and rows whose time cannot be read are
 # left out. The location comes from a "location" column in the spreadsheet if
-# there is one, otherwise from seminar_location in R/current_semester.R.
+# there is one, otherwise from seminar_location at the top of R/build.R.
 
 parse_seminar_times <- function(date, time){
   parse_date_time(
@@ -278,9 +288,9 @@ ics_vtimezone_dublin <- c(
   "END:VTIMEZONE"
 )
 
-create_ics_seminar_series <- function(csv_path = current_semester_csv,
+create_ics_seminar_series <- function(csv_path = "data/current_timetable.csv",
                                       ics_out = "calendar/macsi-seminar-series.ics",
-                                      default_location = seminar_location){
+                                      default_location = "Room A2002, University of Limerick"){
   df <- read_csv(csv_path, show_col_types = FALSE,
                  col_types = cols(.default = col_character()))
   if (!"location" %in% names(df)) df$location <- NA_character_

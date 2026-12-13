@@ -9,8 +9,10 @@ Everything on the site comes from one spreadsheet:
 `data/MACSI seminar series.xlsx`. It has one sheet per semester
 (for example `AY2026-2027 Sem 1`). When a change is pushed to the `main`
 branch, GitHub Actions (`.github/workflows/publish.yml`) runs `R/build.R`,
-which turns each sheet into a CSV in `data/` and rebuilds the calendar file
-`calendar/macsi-seminar-series.ics`. It then renders the Quarto site and
+which turns each sheet into a CSV in `data/`. It also writes the current
+semester to `data/current_timetable.csv` (used by the home page and
+`/timetable`) and rebuilds the calendar file
+`calendar/macsi-seminar-series.ics` from it. It then renders the Quarto site and
 publishes it. So to update the website you only edit the spreadsheet and
 push it. The site is live again about 3 to 5 minutes later.
 
@@ -78,28 +80,30 @@ The calendar at
 rebuilt on every push and always holds the current semester's seminars
 (one event per seminar, one hour long, Irish time, with the room, speaker,
 host, title and abstract when there is one). The room comes from
-`seminar_location` in `R/current_semester.R`; to give one seminar a different
-room, add a `location` column to the spreadsheet and fill in that row. Anyone who has subscribed
-gets the changes automatically, usually within a few hours to a day.
+`seminar_location` at the top of `R/build.R`; to give one seminar a different
+room, add a `location` column to the spreadsheet and fill in that row. Anyone who
+has subscribed gets the changes automatically, usually within a few hours to a day.
 
 To help people subscribe in Google Calendar or Outlook, send them this page
 (also not in the menu): <https://macsi-seminars.github.io/add-to-calendar.html>
 
 ## Starting a new semester
 
-The "current" semester is set in one place, `R/current_semester.R`. The
-home page, the `/timetable` page and the calendar all follow it.
+The "current" semester is set in one place: the "current semester" lines at
+the top of `R/build.R` (`current_sheet`, `current_label` and
+`seminar_location`). The home page, the `/timetable` page and the calendar
+all follow them. You never edit `data/current_timetable.csv` by hand; the
+build rewrites it.
 
 1. In the spreadsheet, add a sheet for the new semester, named like the
    others (for example `AY2027-2028 Sem 1`), with the same columns.
 2. In `R/build.R`, add a `create_timetable_csv()` block for the new sheet
    (copy an existing block and change the file and sheet names).
-3. In `R/current_semester.R`, change the two lines to the new semester, for
-   example:
+3. At the top of `R/build.R`, change the current semester, for example:
 
    ```r
-   current_semester_label <- "AY 2027-2028 Semester 1"
-   current_semester_csv   <- "data/AY27-28_sem_1_timetable.csv"
+   current_sheet    <- "AY2027-2028 Sem 1"
+   current_label    <- "AY 2027-2028 Semester 1"
    ```
 4. Keep a page for the semester that has just finished: copy one of the
    `create_AY..._timetable.qmd` files, rename it for that semester, and change

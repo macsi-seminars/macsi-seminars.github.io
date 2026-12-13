@@ -22,8 +22,8 @@ source("R/helpers.R")
 # library(knitr)
 # library(kableExtra)
 # Example data
-# the current semester is set in R/current_semester.R
-seminars_pre <- read_csv(current_semester_csv)
+# the current semester is chosen at the top of R/build.R
+seminars_pre <- read_csv("./data/current_timetable.csv")
 
 ```
 

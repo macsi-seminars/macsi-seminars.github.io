@@ -14,7 +14,7 @@ https://macsi-seminars.github.io/add-to-calendar.html directly.
 I am not an expert in calendar (.ics) files, so it may not work perfectly in every calendar app. Always check the [seminar website](https://macsi-seminars.github.io/) for seminas details.
 :::
 
-The seminar calendar holds the current semester's seminars, with the date, time, room, speaker, title and abstract (when available). It is rebuilt every time the website is updated, so if you **subscribe** to it, new speakers, titles and changes appear in your calendar on their own.
+The seminar calendar holds the current semester's seminars, with the date, time, room, speaker, title and abstract (when available). It is rebuilt every time the website is updated, so if you subscribe to it, new speakers, titles and changes appear in your calendar on their own.
 
 ## Calendar link
 

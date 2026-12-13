@@ -13,7 +13,7 @@ execute:
 <!--
 Printable timetable for the current semester, served at /timetable.
 It is not in the navigation bar. The semester shown is set in
-R/current_semester.R, so this page never needs editing.
+at the top of R/build.R, so this page never needs editing.
 -->
 
 ```{=html}
@@ -42,10 +42,10 @@ R/current_semester.R, so this page never needs editing.
 
 ```{r}
 source("R/helpers.R")
-seminars_pre <- read_csv(current_semester_csv)
+seminars_pre <- read_csv("./data/current_timetable.csv")
 ```
 
-## MACSI Seminar Series: `r current_semester_label` {.print-heading .unnumbered .unlisted}
+## MACSI Seminar Series: `r seminars_pre$semester_label[1]` {.print-heading .unnumbered .unlisted}
 
 ```{r}
 create_timetable(seminars_pre)
