@@ -6,15 +6,15 @@ Repository: <https://github.com/macsi-seminars/macsi-seminars.github.io>
 ## How the site works (in one paragraph)
 
 Everything on the site comes from one spreadsheet:
-**`data/MACSI seminar series.xlsx`**. It has one sheet per semester
+`data/MACSI seminar series.xlsx`. It has one sheet per semester
 (for example `AY2026-2027 Sem 1`). When a change is pushed to the `main`
 branch, GitHub Actions (`.github/workflows/publish.yml`) runs `R/build.R`,
 which turns each sheet into a CSV in `data/` and rebuilds the calendar file
 `calendar/macsi-seminar-series.ics`. It then renders the Quarto site and
-publishes it. **So to update the website you only edit the spreadsheet and
-push it.** The site is live again about 3 to 5 minutes later.
+publishes it. So to update the website you only edit the spreadsheet and
+push it. The site is live again about 3 to 5 minutes later.
 
-You can watch a build under the repository's **Actions** tab. A green tick
+You can watch a build under the repository's Actions tab. A green tick
 means the site is updated; a red cross means something failed (see
 "If something goes wrong" below).
 
@@ -25,13 +25,12 @@ Edit the current semester's sheet in `data/MACSI seminar series.xlsx`
 
 - Leave the first row of the sheet as it is; the column headings are on row 2.
 - Keep the `date` column as a real Excel date.
-- Write `time` like `11am`, `3pm` or `11:30am`. Note that `12am` is midnight,
-  so a lunchtime seminar is `12pm`.
+- Write `time` like `11am`, `3pm` or `11:30am`.
 - For a slot with no speaker yet, put `Open` as the presenter. Open slots are
   shown in the timetable but left out of the calendar.
 - An abstract of `TBC` or `TBA` is not shown on the abstracts list.
 
-**Close Excel before you push.** While the file is open, Excel keeps a hidden
+Close Excel before you push. While the file is open, Excel keeps a hidden
 `~$...xlsx` lock file next to it.
 
 Then publish the change in one of two ways.
@@ -50,16 +49,16 @@ git push
 ### Option B: no local copy (GitHub website only)
 
 1. Go to <https://github.com/macsi-seminars/macsi-seminars.github.io> and open
-   the **`data`** folder.
-2. Click **Add file > Upload files**.
+   the `data` folder.
+2. Click Add file > Upload files.
 3. Drag in your edited spreadsheet. It must have exactly the same name,
    `MACSI seminar series.xlsx`, so that it replaces the old one.
-4. Under **Commit changes**, write a short message (for example
-   "Added abstract for week 5 speaker"), leave **Commit directly to the `main`
-   branch** selected and click **Commit changes**.
+4. Under Commit changes, write a short message (for example
+   "Added abstract for week 5 speaker"), leave Commit directly to the `main`
+   branch selected and click Commit changes.
 
 (To edit the file first, download it from the `data` folder with the
-**Download raw file** button, edit it, then upload it as above.)
+Download raw file button, edit it, then upload it as above.)
 
 If you also keep a local copy, run `git pull` there afterwards so it does not
 fall behind.
@@ -76,8 +75,11 @@ link directly.
 
 The calendar at
 <https://macsi-seminars.github.io/calendar/macsi-seminar-series.ics> is
-rebuilt on every push and always holds the **current semester's** seminars
-(one event per seminar, one hour long, Irish time). Anyone who has subscribed
+rebuilt on every push and always holds the current semester's seminars
+(one event per seminar, one hour long, Irish time, with the room, speaker,
+host, title and abstract when there is one). The room comes from
+`seminar_location` in `R/current_semester.R`; to give one seminar a different
+room, add a `location` column to the spreadsheet and fill in that row. Anyone who has subscribed
 gets the changes automatically, usually within a few hours to a day.
 
 To help people subscribe in Google Calendar or Outlook, send them this page
@@ -85,7 +87,7 @@ To help people subscribe in Google Calendar or Outlook, send them this page
 
 ## Starting a new semester
 
-The "current" semester is set in one place, **`R/current_semester.R`**. The
+The "current" semester is set in one place, `R/current_semester.R`. The
 home page, the `/timetable` page and the calendar all follow it.
 
 1. In the spreadsheet, add a sheet for the new semester, named like the
@@ -110,11 +112,11 @@ home page, the `/timetable` page and the calendar all follow it.
 
 ## If something goes wrong
 
-- **The site did not change:** open the **Actions** tab and click the latest
+- The site did not change: open the Actions tab and click the latest
   run. If it failed, the log of the red step says why. The most common causes
   are a renamed sheet or file, or a date cell that is not a real date.
-- **Undo a bad change:** in the repository, open the file's **History**, or
+- Undo a bad change: in the repository, open the file's History, or
   with git run `git revert <commit>` and push.
-- **Calendar shows an old time:** calendar apps refresh subscriptions on their
+- Calendar shows an old time: calendar apps refresh subscriptions on their
   own schedule (Google can take up to a day). The file itself is updated as
   soon as the build finishes.

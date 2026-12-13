@@ -15,3 +15,7 @@
 
 current_semester_label <- "AY 2026-2027 Semester 1"
 current_semester_csv   <- "data/AY26-27_sem_1_timetable.csv"
+
+# Location shown in the calendar for every seminar. To give one seminar a
+# different room, add a "location" column to the spreadsheet and fill that row.
+seminar_location <- "Room A2002, University of Limerick"

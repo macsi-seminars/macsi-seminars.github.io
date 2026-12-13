@@ -142,10 +142,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#subscribe-or-download" id="toc-subscribe-or-download" class="nav-link active" data-scroll-target="#subscribe-or-download">Subscribe or download?</a></li>
-  <li><a href="#google-calendar" id="toc-google-calendar" class="nav-link" data-scroll-target="#google-calendar">Google Calendar</a></li>
+  <li><a href="#calendar-link" id="toc-calendar-link" class="nav-link active" data-scroll-target="#calendar-link">Calendar link</a></li>
+  <li><a href="#subscribe-or-download" id="toc-subscribe-or-download" class="nav-link" data-scroll-target="#subscribe-or-download">Subscribe or download?</a></li>
   <li><a href="#outlook-new-outlook-for-windows-outlook-on-the-web-outlook.com" id="toc-outlook-new-outlook-for-windows-outlook-on-the-web-outlook.com" class="nav-link" data-scroll-target="#outlook-new-outlook-for-windows-outlook-on-the-web-outlook.com">Outlook (new Outlook for Windows, Outlook on the web, Outlook.com)</a></li>
   <li><a href="#outlook-classic-desktop-app-for-windows" id="toc-outlook-classic-desktop-app-for-windows" class="nav-link" data-scroll-target="#outlook-classic-desktop-app-for-windows">Outlook classic (desktop app for Windows)</a></li>
+  <li><a href="#google-calendar" id="toc-google-calendar" class="nav-link" data-scroll-target="#google-calendar">Google Calendar</a></li>
   <li><a href="#apple-calendar-mac-and-iphone" id="toc-apple-calendar-mac-and-iphone" class="nav-link" data-scroll-target="#apple-calendar-mac-and-iphone">Apple Calendar (Mac and iPhone)</a></li>
   <li><a href="#import-a-downloaded-file-instead" id="toc-import-a-downloaded-file-instead" class="nav-link" data-scroll-target="#import-a-downloaded-file-instead">Import a downloaded file instead</a></li>
   </ul>
@@ -182,28 +183,35 @@ ul.task-list li input[type="checkbox"] {
 Unlisted page: it is not in the navigation bar. Share the link
 https://macsi-seminars.github.io/add-to-calendar.html directly.
 -->
-<p>The seminar calendar always holds the current semester’s seminars. It is rebuilt every time the website is updated, so if you <strong>subscribe</strong> to it, new speakers, titles and changes appear in your calendar on their own.</p>
-<p><strong>Calendar link (copy this):</strong></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Please note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>I am not an expert in calendar (.ics) files, so it may not work perfectly in every calendar app. Always check the <a href="https://macsi-seminars.github.io/">seminar website</a> for seminas details.</p>
+</div>
+</div>
+<p>The seminar calendar holds the current semester’s seminars, with the date, time, room, speaker, title and abstract (when available). It is rebuilt every time the website is updated, so if you <strong>subscribe</strong> to it, new speakers, titles and changes appear in your calendar on their own.</p>
+<section id="calendar-link" class="level2">
+<h2 class="anchored" data-anchor-id="calendar-link">Calendar link</h2>
+<p><strong>You need to copy this link and paste it into your calendar app</strong> (the steps for each app are below). Clicking the link itself will not add the calendar.</p>
 <pre><code>https://macsi-seminars.github.io/calendar/macsi-seminar-series.ics</code></pre>
-<p><a class="btn btn-primary" href="webcal://macsi-seminars.github.io/calendar/macsi-seminar-series.ics">Subscribe (opens your calendar app)</a> <a class="btn btn-outline-secondary" href="calendar/macsi-seminar-series.ics" download="">Download .ics file</a></p>
+<button type="button" class="btn btn-primary" onclick="navigator.clipboard.writeText('https://macsi-seminars.github.io/calendar/macsi-seminar-series.ics').then(() => { this.textContent = 'Link copied'; })">
+Copy calendar link
+</button>
+<p><a class="btn btn-outline-secondary" href="calendar/macsi-seminar-series.ics" download="">Download .ics file</a></p>
+</section>
 <section id="subscribe-or-download" class="level2">
 <h2 class="anchored" data-anchor-id="subscribe-or-download">Subscribe or download?</h2>
 <ul>
 <li><strong>Subscribe</strong> (recommended): your calendar checks the link regularly and keeps itself up to date. Updates are not instant: Google Calendar and Outlook can take from a few hours up to a day to pick up a change.</li>
 <li><strong>Download</strong>: a one-off copy. If the schedule changes later, your calendar will not change, and you would need to download and import the file again.</li>
 </ul>
-</section>
-<section id="google-calendar" class="level2">
-<h2 class="anchored" data-anchor-id="google-calendar">Google Calendar</h2>
-<p>Subscribing has to be done on a computer, in a web browser. It then shows on your phone too.</p>
-<ol type="1">
-<li>Open <a href="https://calendar.google.com">Google Calendar</a> on a computer.</li>
-<li>On the left, next to <strong>Other calendars</strong>, click <strong>+</strong> (Add other calendars).</li>
-<li>Click <strong>From URL</strong>.</li>
-<li>Paste the calendar link above.</li>
-<li>Click <strong>Add calendar</strong>. It appears under <strong>Other calendars</strong> on the left.</li>
-</ol>
-<p>To show it on an Android phone, open the Google Calendar app, go to <strong>Settings</strong>, tap the calendar’s name and turn on <strong>Sync</strong>.</p>
 </section>
 <section id="outlook-new-outlook-for-windows-outlook-on-the-web-outlook.com" class="level2">
 <h2 class="anchored" data-anchor-id="outlook-new-outlook-for-windows-outlook-on-the-web-outlook.com">Outlook (new Outlook for Windows, Outlook on the web, Outlook.com)</h2>
@@ -226,18 +234,30 @@ https://macsi-seminars.github.io/add-to-calendar.html directly.
 </ol>
 <p>If the subscription does not appear, your organisation may have turned off internet calendars in Outlook classic. Use Outlook on the web instead, which syncs to the desktop app.</p>
 </section>
+<section id="google-calendar" class="level2">
+<h2 class="anchored" data-anchor-id="google-calendar">Google Calendar</h2>
+<p>Subscribing has to be done on a computer, in a web browser. It then shows on your phone too.</p>
+<ol type="1">
+<li>Open <a href="https://calendar.google.com">Google Calendar</a> on a computer.</li>
+<li>On the left, next to <strong>Other calendars</strong>, click <strong>+</strong> (Add other calendars).</li>
+<li>Click <strong>From URL</strong>.</li>
+<li>Paste the calendar link above.</li>
+<li>Click <strong>Add calendar</strong>. It appears under <strong>Other calendars</strong> on the left.</li>
+</ol>
+<p>To show it on an Android phone, open the Google Calendar app, go to <strong>Settings</strong>, tap the calendar’s name and turn on <strong>Sync</strong>.</p>
+</section>
 <section id="apple-calendar-mac-and-iphone" class="level2">
 <h2 class="anchored" data-anchor-id="apple-calendar-mac-and-iphone">Apple Calendar (Mac and iPhone)</h2>
 <ul>
 <li><strong>Mac:</strong> in Calendar, choose <strong>File &gt; New Calendar Subscription</strong>, paste the link, click <strong>Subscribe</strong>, then <strong>OK</strong>.</li>
-<li><strong>iPhone/iPad:</strong> tap the <strong>Subscribe</strong> button at the top of this page, or go to <strong>Settings &gt; Calendar &gt; Calendar Accounts &gt; Add Account &gt; Other &gt; Add Subscribed Calendar</strong> and paste the link.</li>
+<li><strong>iPhone/iPad:</strong> copy the link above, then go to <strong>Settings &gt; Calendar &gt; Calendar Accounts &gt; Add Account &gt; Other &gt; Add Subscribed Calendar</strong> and paste the link.</li>
 </ul>
 </section>
 <section id="import-a-downloaded-file-instead" class="level2">
 <h2 class="anchored" data-anchor-id="import-a-downloaded-file-instead">Import a downloaded file instead</h2>
 <ul>
-<li><strong>Google Calendar:</strong> <strong>Settings</strong> (gear icon) &gt; <strong>Import &amp; export</strong> &gt; <strong>Select file from your computer</strong> &gt; choose the <code>.ics</code> file &gt; <strong>Import</strong>.</li>
 <li><strong>Outlook:</strong> <strong>Add calendar</strong> &gt; <strong>Upload from file</strong> &gt; choose the <code>.ics</code> file and the calendar to add it to &gt; <strong>Import</strong>.</li>
+<li><strong>Google Calendar:</strong> <strong>Settings</strong> (gear icon) &gt; <strong>Import &amp; export</strong> &gt; <strong>Select file from your computer</strong> &gt; choose the <code>.ics</code> file &gt; <strong>Import</strong>.</li>
 </ul>
 
 

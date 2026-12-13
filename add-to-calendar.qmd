@@ -9,33 +9,27 @@ Unlisted page: it is not in the navigation bar. Share the link
 https://macsi-seminars.github.io/add-to-calendar.html directly.
 -->
 
-The seminar calendar always holds the current semester's seminars. It is rebuilt every time the website is updated, so if you **subscribe** to it, new speakers, titles and changes appear in your calendar on their own.
+::: {.callout-warning}
+## Please note
+I am not an expert in calendar (.ics) files, so it may not work perfectly in every calendar app. Always check the [seminar website](https://macsi-seminars.github.io/) for seminas details.
+:::
 
-**Calendar link (copy this):**
+The seminar calendar holds the current semester's seminars, with the date, time, room, speaker, title and abstract (when available). It is rebuilt every time the website is updated, so if you **subscribe** to it, new speakers, titles and changes appear in your calendar on their own.
+
+## Calendar link
+
+**You need to copy this link and paste it into your calendar app** (the steps for each app are below). Clicking the link itself will not add the calendar.
 
 ```
 https://macsi-seminars.github.io/calendar/macsi-seminar-series.ics
 ```
 
-<a class="btn btn-primary" href="webcal://macsi-seminars.github.io/calendar/macsi-seminar-series.ics">Subscribe (opens your calendar app)</a>
-<a class="btn btn-outline-secondary" href="calendar/macsi-seminar-series.ics" download>Download .ics file</a>
+<button type="button" class="btn btn-primary" onclick="navigator.clipboard.writeText('https://macsi-seminars.github.io/calendar/macsi-seminar-series.ics').then(() => { this.textContent = 'Link copied'; })">Copy calendar link</button> <a class="btn btn-outline-secondary" href="calendar/macsi-seminar-series.ics" download>Download .ics file</a>
 
 ## Subscribe or download?
 
-- **Subscribe** (recommended): your calendar checks the link regularly and keeps   itself up to date. Updates are not instant: Google Calendar and Outlook can take from a few hours up to a day to pick up a change.
+- **Subscribe** (recommended): your calendar checks the link regularly and keeps itself up to date. Updates are not instant: Google Calendar and Outlook can take from a few hours up to a day to pick up a change.
 - **Download**: a one-off copy. If the schedule changes later, your calendar will not change, and you would need to download and import the file again.
-
-## Google Calendar
-
-Subscribing has to be done on a computer, in a web browser. It then shows on your phone too.
-
-1. Open [Google Calendar](https://calendar.google.com) on a computer.
-2. On the left, next to **Other calendars**, click **+** (Add other calendars).
-3. Click **From URL**.
-4. Paste the calendar link above.
-5. Click **Add calendar**. It appears under **Other calendars** on the left.
-
-To show it on an Android phone, open the Google Calendar app, go to **Settings**, tap the calendar's name and turn on **Sync**.
 
 ## Outlook (new Outlook for Windows, Outlook on the web, Outlook.com)
 
@@ -55,12 +49,24 @@ To show it on an Android phone, open the Google Calendar app, go to **Settings**
 
 If the subscription does not appear, your organisation may have turned off internet calendars in Outlook classic. Use Outlook on the web instead, which syncs to the desktop app.
 
+## Google Calendar
+
+Subscribing has to be done on a computer, in a web browser. It then shows on your phone too.
+
+1. Open [Google Calendar](https://calendar.google.com) on a computer.
+2. On the left, next to **Other calendars**, click **+** (Add other calendars).
+3. Click **From URL**.
+4. Paste the calendar link above.
+5. Click **Add calendar**. It appears under **Other calendars** on the left.
+
+To show it on an Android phone, open the Google Calendar app, go to **Settings**, tap the calendar's name and turn on **Sync**.
+
 ## Apple Calendar (Mac and iPhone)
 
 - **Mac:** in Calendar, choose **File > New Calendar Subscription**, paste the link, click **Subscribe**, then **OK**.
-- **iPhone/iPad:** tap the **Subscribe** button at the top of this page, or go to **Settings > Calendar > Calendar Accounts > Add Account > Other > Add Subscribed Calendar** and paste the link.
+- **iPhone/iPad:** copy the link above, then go to **Settings > Calendar > Calendar Accounts > Add Account > Other > Add Subscribed Calendar** and paste the link.
 
 ## Import a downloaded file instead
 
-- **Google Calendar:** **Settings** (gear icon) > **Import & export** > **Select file from your computer** > choose the `.ics` file > **Import**.
 - **Outlook:** **Add calendar** > **Upload from file** > choose the `.ics` file and the calendar to add it to > **Import**.
+- **Google Calendar:** **Settings** (gear icon) > **Import & export** > **Select file from your computer** > choose the `.ics` file > **Import**.

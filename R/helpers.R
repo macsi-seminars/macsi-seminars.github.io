@@ -214,9 +214,11 @@ create_icons_and_links <- function(seminars_pre, i){
 # create ics file for website ---------------------------------------------
 
 # Build the calendar (.ics) from a semester's timetable csv.
-# Open slots (presenter "Open") and rows whose time cannot be read are left out.
-# Times are written as local Irish time (floating time with
-# X-WR-TIMEZONE:Europe/Dublin), which is how the seminars are advertised.
+# Each event has the date and time (Irish time), the location, and a
+# description with the speaker, host, title, abstract (if there is one) and
+# links. Open slots (presenter "Open") and rows whose time cannot be read are
+# left out. The location comes from a "location" column in the spreadsheet if
+# there is one, otherwise from seminar_location in R/current_semester.R.
 
 parse_seminar_times <- function(date, time){
   parse_date_time(
@@ -231,26 +233,57 @@ ics_escape <- function(x){
   x <- gsub("\\", "\\\\", x, fixed = TRUE)
   x <- gsub(";", "\\;", x, fixed = TRUE)
   x <- gsub(",", "\\,", x, fixed = TRUE)
-  gsub("\r?\n", "\\\\n", x)
+  gsub("\r?\n|\r", "\\\\n", x)
 }
 
 # fold lines longer than 75 bytes, as RFC 5545 requires
+# (never splits a multi-byte character)
 ics_fold <- function(line){
   chars <- strsplit(line, "")[[1]]
   out <- character(0); cur <- ""; limit <- 75
   for (ch in chars) {
     if (nchar(cur, type = "bytes") + nchar(ch, type = "bytes") > limit) {
-      out <- c(out, cur); cur <- " "; limit <- 75
+      out <- c(out, cur); cur <- " "
     }
     cur <- paste0(cur, ch)
   }
   c(out, cur)
 }
 
+# TRUE when a spreadsheet cell holds real text (not empty, NA, TBC or TBA)
+has_text <- function(x){
+  !is.null(x) && length(x) == 1 && !is.na(x) &&
+    !(toupper(str_trim(x)) %in% c("", "NA", "TBC", "TBA", "TBD"))
+}
+
+# Time zone definition for Europe/Dublin (GMT in winter, IST = UTC+1 in summer)
+ics_vtimezone_dublin <- c(
+  "BEGIN:VTIMEZONE",
+  "TZID:Europe/Dublin",
+  "X-LIC-LOCATION:Europe/Dublin",
+  "BEGIN:DAYLIGHT",
+  "TZOFFSETFROM:+0000",
+  "TZOFFSETTO:+0100",
+  "TZNAME:IST",
+  "DTSTART:19700329T010000",
+  "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU",
+  "END:DAYLIGHT",
+  "BEGIN:STANDARD",
+  "TZOFFSETFROM:+0100",
+  "TZOFFSETTO:+0000",
+  "TZNAME:GMT",
+  "DTSTART:19701025T020000",
+  "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU",
+  "END:STANDARD",
+  "END:VTIMEZONE"
+)
+
 create_ics_seminar_series <- function(csv_path = current_semester_csv,
-                                      ics_out = "calendar/macsi-seminar-series.ics"){
+                                      ics_out = "calendar/macsi-seminar-series.ics",
+                                      default_location = seminar_location){
   df <- read_csv(csv_path, show_col_types = FALSE,
                  col_types = cols(.default = col_character()))
+  if (!"location" %in% names(df)) df$location <- NA_character_
 
   events <- df |>
     filter(!is.na(presenter),
@@ -260,32 +293,57 @@ create_ics_seminar_series <- function(csv_path = current_semester_csv,
     mutate(end_time = start_time + hours(1))
 
   stamp <- format(Sys.time(), "%Y%m%dT%H%M%SZ", tz = "UTC")
+  site  <- "https://macsi-seminars.github.io/"
 
   vevents <- unlist(lapply(seq_len(nrow(events)), function(i){
-    e <- events[i, ]
+    e <- as.list(events[i, ])
+    location <- if (has_text(e$location)) str_squish(e$location) else default_location
+    title    <- if (has_text(e$title)) str_squish(e$title) else "TBC"
+    speaker  <- if (has_text(e$affiliation)) glue("{e$presenter} ({e$affiliation})") else e$presenter
+    when     <- glue("{formatted_date(as_date(e$start_time))}, ",
+                     "{format(e$start_time, '%H:%M')}-{format(e$end_time, '%H:%M')} (Irish time)")
+
     summary <- str_squish(glue("MACSI Seminar: Week no {e$week_no} given by {e$presenter}"))
-    title <- if (is.na(e$title)) "TBC" else str_squish(e$title)
-    description <- glue("Title: {title}\nSpeaker: {e$presenter}",
-                        if (!is.na(e$affiliation)) " ({e$affiliation})" else "",
-                        "\nSee seminar schedule and abstracts at https://macsi-seminars.github.io/")
+
+    desc <- c(
+      glue("Title: {title}"),
+      glue("Speaker: {speaker}"),
+      if (has_text(e$departmental_contact)) glue("Host: {e$departmental_contact}"),
+      glue("When: {when}"),
+      glue("Where: {location}"),
+      if (has_text(e$abstract)) c("", glue("Abstract: {str_trim(e$abstract)}")),
+      if (has_text(e$link_to_paper)) c("", glue("Paper: {e$link_to_paper}")),
+      if (has_text(e$speakers_webpages)) glue("Speaker's webpage: {e$speakers_webpages}"),
+      if (has_text(e$google_scholar_profile)) glue("Google Scholar: {e$google_scholar_profile}"),
+      "",
+      glue("Full schedule and abstracts: {site}")
+    )
+    description <- paste(desc, collapse = "\n")
+
     c("BEGIN:VEVENT",
       paste0("UID:macsi-seminar-", format(e$start_time, "%Y%m%dT%H%M"), "@macsi-seminars.github.io"),
       paste0("DTSTAMP:", stamp),
-      paste0("DTSTART:", format(e$start_time, "%Y%m%dT%H%M%S")),
-      paste0("DTEND:", format(e$end_time, "%Y%m%dT%H%M%S")),
+      paste0("DTSTART;TZID=Europe/Dublin:", format(e$start_time, "%Y%m%dT%H%M%S")),
+      paste0("DTEND;TZID=Europe/Dublin:", format(e$end_time, "%Y%m%dT%H%M%S")),
       paste0("SUMMARY:", ics_escape(summary)),
+      paste0("LOCATION:", ics_escape(location)),
       paste0("DESCRIPTION:", ics_escape(description)),
-      "URL:https://macsi-seminars.github.io/",
+      paste0("URL:", site),
+      "STATUS:CONFIRMED",
+      "TRANSP:OPAQUE",
       "END:VEVENT")
   }))
 
   lines <- c("BEGIN:VCALENDAR",
-             "PRODID:-//MACSI//MACSI Seminar Series//EN",
              "VERSION:2.0",
+             "PRODID:-//MACSI//MACSI Seminar Series//EN",
              "CALSCALE:GREGORIAN",
              "METHOD:PUBLISH",
              "X-WR-CALNAME:MACSI Seminar Series",
              "X-WR-TIMEZONE:Europe/Dublin",
+             "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
+             "X-PUBLISHED-TTL:PT12H",
+             ics_vtimezone_dublin,
              vevents,
              "END:VCALENDAR")
   lines <- unlist(lapply(lines, ics_fold))

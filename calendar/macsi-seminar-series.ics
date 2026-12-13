@@ -1,78 +1,233 @@
 BEGIN:VCALENDAR
-PRODID:-//MACSI//MACSI Seminar Series//EN
 VERSION:2.0
+PRODID:-//MACSI//MACSI Seminar Series//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:MACSI Seminar Series
 X-WR-TIMEZONE:Europe/Dublin
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Dublin
+X-LIC-LOCATION:Europe/Dublin
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:IST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
 BEGIN:VEVENT
 UID:macsi-seminar-20261008T1100@macsi-seminars.github.io
-DTSTAMP:20261213T163759Z
-DTSTART:20261008T110000
-DTEND:20261008T120000
+DTSTAMP:20261213T180728Z
+DTSTART;TZID=Europe/Dublin:20261008T110000
+DTEND;TZID=Europe/Dublin:20261008T120000
 SUMMARY:MACSI Seminar: Week no 5 given by Wasgner Barreto de Souza
+LOCATION:Room A2002\, University of Limerick
 DESCRIPTION:Title: Generalised Linear Models Driven by Latent Processes: As
  ymptotic Theory and Applications\nSpeaker: Wasgner Barreto de Souza (Unive
- rsity College Dublin)\nSee seminar schedule and abstracts at https://macsi
- -seminars.github.io/
+ rsity College Dublin)\nHost: James Sweeney\nWhen: Thursday the 8th of Octo
+ ber 2026\, 11:00-12:00 (Irish time)\nWhere: Room A2002\, University of Lim
+ erick\n\nAbstract: This paper introduces a class of generalised linear mod
+ els (GLMs) driven by latent processes for modelling count\, real-valued\, 
+ binary\, and positive continuous time series. Extending earlier latent-pro
+ cess regression frameworks based on Poisson or one-parameter exponential f
+ amily assumptions\, we allow the conditional distribution of the response 
+ to belong to a bi-parameter exponential family\, with the latent process e
+ ntering the conditional mean multiplicatively. This formulation substantia
+ lly broadens the scope of latent-process GLMs\, for instance\, it naturall
+ y accommodates gamma responses for positive continuous data\, enables esti
+ mation of an unknown dispersion parameter via the method of moments\, and 
+ avoids restrictive conditions on link functions that arise under existing 
+ formulations. We establish the asymptotic normality of the GLM estimators 
+ obtained from the GLM likelihood that ignores the latent process\, and we 
+ derive the correct information matrix for valid inference. In addition\, w
+ e provide a principled approach to prediction and forecasting in GLMs driv
+ en by latent processes\, a topic not previously addressed in the literatur
+ e. We present two real data applications on measles infections in North Rh
+ ine-Westphalia (Germany) and paleoclimatic glacial varves\, which highligh
+ t the practical advantages and enhanced flexibility of the proposed modell
+ ing framework.\n\nFull schedule and abstracts: https://macsi-seminars.gith
+ ub.io/
 URL:https://macsi-seminars.github.io/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:macsi-seminar-20261015T1100@macsi-seminars.github.io
-DTSTAMP:20261213T163759Z
-DTSTART:20261015T110000
-DTEND:20261015T120000
+DTSTAMP:20261213T180728Z
+DTSTART;TZID=Europe/Dublin:20261015T110000
+DTEND;TZID=Europe/Dublin:20261015T120000
 SUMMARY:MACSI Seminar: Week no 6 given by Kate Finucane
+LOCATION:Room A2002\, University of Limerick
 DESCRIPTION:Title: Missing data imputation using a truncated Gaussian infin
  ite factor model with application to metabolomics data\nSpeaker: Kate Finu
- cane (University of Limerick)\nSee seminar schedule and abstracts at https
- ://macsi-seminars.github.io/
+ cane (University of Limerick)\nHost: David OSullivan\nWhen: Thursday the 1
+ 5th of October 2026\, 11:00-12:00 (Irish time)\nWhere: Room A2002\, Univer
+ sity of Limerick\n\nAbstract: Metabolomics is the study of small molecules
+  in biological samples\, where non-negative\, high-dimensional\, multicoll
+ inear data are common\, typically with many more variables than observatio
+ ns. Missing data are prevalent\, and imputation is critical as many analys
+ is methods necessitate complete data. In such data\, missing at random (MA
+ R) missingness occurs due to acquisition or processing error\, while missi
+ ng not at random (MNAR) missingness occurs when true values lie below a th
+ reshold for detection. \n\nA novel truncated Gaussian infinite factor anal
+ ysis (TGIFA) model is proposed to perform statistically principled and phy
+ sically realistic imputation in metabolomics data. Truncated Gaussian dist
+ ributional assumptions ensure cognisance of the data's physical constraint
+ s\, and an infinite latent factor framework captures high-dimensional depe
+ ndencies without pre-specifying the number of latent factors. Both MAR and
+  MNAR missingness are addressed\, and a Bayesian inferential approach prov
+ ides uncertainty quantification for both imputed values and missingness ty
+ pes. A computationally efficient exchange algorithm enables scalable poste
+ rior inference via  Markov Chain Monte Carlo. Performance of TGIFA is asse
+ ssed via a simulation study and its utility is demonstrated in a motivatin
+ g urinary metabolomics dataset\, where it yields useful imputations\, with
+  associated uncertainty quantification.\n\nPaper: https://arxiv.org/abs/24
+ 10.10633\nSpeaker's webpage: https://www.linkedin.com/in/kate-finucane-997
+ 674151/\n\nFull schedule and abstracts: https://macsi-seminars.github.io/
 URL:https://macsi-seminars.github.io/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:macsi-seminar-20261029T1100@macsi-seminars.github.io
-DTSTAMP:20261213T163759Z
-DTSTART:20261029T110000
-DTEND:20261029T120000
+DTSTAMP:20261213T180728Z
+DTSTART;TZID=Europe/Dublin:20261029T110000
+DTEND;TZID=Europe/Dublin:20261029T120000
 SUMMARY:MACSI Seminar: Week no 8 given by Marc Calvo Schwarzwalder
+LOCATION:Room A2002\, University of Limerick
 DESCRIPTION:Title: Mathematical Modelling of Adsorption Columns State of th
  e Art and Future Perspectives\nSpeaker: Marc Calvo Schwarzwalder (Universi
- tat Politècnica de Catalunya)\nSee seminar schedule and abstracts at http
- s://macsi-seminars.github.io/
+ tat Politècnica de Catalunya)\nHost: Kevin Morney\nWhen: Thursday the 29t
+ h of October 2026\, 11:00-12:00 (Irish time)\nWhere: Room A2002\, Universi
+ ty of Limerick\n\nAbstract: Column adsorption is an essential separation a
+ nd purification process widely used in water treatment\, greenhouse gas ca
+ pture\, air purification\, and chromatography. While classical mathematica
+ l models for single-component systems under idealized conditions are well 
+ established\, real-world applications present complex physical and chemica
+ l challenges that push standard models beyond their limitations. In this t
+ alk we provide a comprehensive overview of the current state of column ads
+ orption modelling\, focusing on recent theoretical advances that bridge th
+ e gap between simplified mathematical descriptions and realistic industria
+ l environments. We will start from the general description for trace amoun
+ ts\, consisting of an advection-diffusion equation for mass transfer withi
+ n the column and a kinetic equation for describing the adsorption mechanis
+ ms\, and will discuss how this formulation is tweaked in different situati
+ ons\, such as the presence of large amounts of contaminant\, consideration
+  of multiple contaminant species to be removed simultaneously\, increase o
+ f the size of the adsorbing particles\, etc.\nSpeaker's webpage: https://s
+ ites.google.com/view/marccalvoschwarzwalder/home?authuser=0\nGoogle Schola
+ r: https://scholar.google.com/citations?user=DnIzMgMAAAAJ&hl=ca\n\nFull sc
+ hedule and abstracts: https://macsi-seminars.github.io/
 URL:https://macsi-seminars.github.io/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:macsi-seminar-20261119T1100@macsi-seminars.github.io
-DTSTAMP:20261213T163759Z
-DTSTART:20261119T110000
-DTEND:20261119T120000
+DTSTAMP:20261213T180728Z
+DTSTART;TZID=Europe/Dublin:20261119T110000
+DTEND;TZID=Europe/Dublin:20261119T120000
 SUMMARY:MACSI Seminar: Week no 11 given by Santiago Lamata Otín
+LOCATION:Room A2002\, University of Limerick
 DESCRIPTION:Title: Viral Evolution and Epidemic Spreading: The Interplay of
-  Timescales\nSpeaker: Santiago Lamata Otín (University of Zaragoza)\nSee 
- seminar schedule and abstracts at https://macsi-seminars.github.io/
+  Timescales\nSpeaker: Santiago Lamata Otín (University of Zaragoza)\nHost
+ : David Osullivan\nWhen: Thursday the 19th of November 2026\, 11:00-12:00 
+ (Irish time)\nWhere: Room A2002\, University of Limerick\n\nAbstract: Epid
+ emic outbreaks impose a substantial burden on the health and wealth of soc
+ ieties. Epidemic models have long been used to understand outbreak traject
+ ories and assess the impact of control policies over relatively short time
+ scales. Viral evolution\, however\, adds another layer of complexity\, par
+ ticularly for rapidly evolving pathogens\, whose evolutionary dynamics unf
+ old on timescales comparable to those of epidemic spreading.\nIn this semi
+ nar\, we explore how different dimensions of viral evolution reshape epide
+ mic dynamics. Evolution across antigenic space allows viruses to escape po
+ pulation immunity through the interplay between mutation and immunity time
+ scales\, thereby determining whether epidemic activity can persist as an e
+ ndemic state. The structure of the underlying genotype network further sha
+ pes this evolutionary exploration and can\, by itself\, account for season
+ al or steady patterns of endemicity. Evolution in infectivity\, instead\, 
+ alters the conditions for epidemic onset through the interplay between evo
+ lutionary and epidemic timescales. Importantly\, this coupling also challe
+ nges conventional expectations about epidemic control. Under certain condi
+ tions\, interventions can alter evolutionary dynamics in ways that lead to
+  worse epidemic outcomes than taking no action.\n\nReferences:\n\n[1] Lama
+ ta-Otín\, Santiago\, et al. "Genotype networks drive oscillating endemici
+ ty and epidemic trajectories in viral evolution." Communications Physics 8
+ .1: 502 (2025).\n\n[2] Lamata-Otín\, Santiago\, et al. "Interplay between
+  evolutionary and epidemic time scales challenges the outcome of control p
+ olicies." Physical Review Letters\, In press (arXiv preprint arXiv:2603.18
+ 801) (2026).\n\nPaper: https://www.nature.com/articles/s42005-025-02406-5\
+ ; https://journals.aps.org/prl/abstract/10.1103/56yd-sfks\nSpeaker's webpa
+ ge: https://santiagolaot.github.io/ \nGoogle Scholar: https://scholar.goo
+ gle.com/citations?user=tXGb3D8AAAAJ&hl=es\n\nFull schedule and abstracts: 
+ https://macsi-seminars.github.io/
 URL:https://macsi-seminars.github.io/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:macsi-seminar-20261126T1100@macsi-seminars.github.io
-DTSTAMP:20261213T163759Z
-DTSTART:20261126T110000
-DTEND:20261126T120000
+DTSTAMP:20261213T180728Z
+DTSTART;TZID=Europe/Dublin:20261126T110000
+DTEND;TZID=Europe/Dublin:20261126T120000
 SUMMARY:MACSI Seminar: Week no 12 given by Ivan Christov
+LOCATION:Room A2002\, University of Limerick
 DESCRIPTION:Title: Soft channels\, asymptotics and a little Bayes\nSpeaker:
-  Ivan Christov (Purdue University)\nSee seminar schedule and abstracts at 
- https://macsi-seminars.github.io/
+  Ivan Christov (Purdue University)\nHost: Ailish Hannigan\nWhen: Thursday 
+ the 26th of November 2026\, 11:00-12:00 (Irish time)\nWhere: Room A2002\, 
+ University of Limerick\n\nAbstract: Professor Christov will give an overvi
+ ew of his research with examples of some of his current work in the Transp
+ ort: Modeling\, Numerics and Theory Laboratory.\nSpeaker's webpage: https:
+ //engineering.purdue.edu/ME/People/ptProfile?resource_id=134738\; https://
+ tmnt-lab.org/?_ga=2.136327664.1352472313.1794991197-2043620371.1792049170\
+ nGoogle Scholar: https://scholar.google.com/citations?user=GFWvWNkAAAAJ&hl
+ =en\n\nFull schedule and abstracts: https://macsi-seminars.github.io/
 URL:https://macsi-seminars.github.io/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:macsi-seminar-20261203T1100@macsi-seminars.github.io
-DTSTAMP:20261213T163759Z
-DTSTART:20261203T110000
-DTEND:20261203T120000
+DTSTAMP:20261213T180728Z
+DTSTART;TZID=Europe/Dublin:20261203T110000
+DTEND;TZID=Europe/Dublin:20261203T120000
 SUMMARY:MACSI Seminar: Week no 13 given by Stephen Jun Villejo
+LOCATION:Room A2002\, University of Limerick
 DESCRIPTION:Title: Bayesian Spatio-Temporal Fusion of Weather-Station Obser
  vations and Numerical Weather Prediction Model Outputs in the Philippines\
- nSpeaker: Stephen Jun Villejo (Imperial College London)\nSee seminar sched
- ule and abstracts at https://macsi-seminars.github.io/
+ nSpeaker: Stephen Jun Villejo (Imperial College London)\nHost: James Sween
+ ey\nWhen: Thursday the 3rd of December 2026\, 11:00-12:00 (Irish time)\nWh
+ ere: Room A2002\, University of Limerick\n\nAbstract: This talk presents a
+  Bayesian spatio-temporal data-fusion model designed to address sparse obs
+ ervational data by incorporating numerical weather prediction (NWP) model 
+ outputs as an additional source of information for improving predictions o
+ f key meteorological variables. The model is applied to weather-station ob
+ servations and NWP forecasts in the Philippines\, treating both data sourc
+ es as imperfect representations of a common underlying process. Weather-st
+ ation observations are described using a classical measurement-error model
+ \, while NWP forecasts are allowed to exhibit a constant multiplicative bi
+ as and a spatially structured\, time-varying additive bias. Bayesian infer
+ ence is performed using Bayesian model averaging and integrated nested Lap
+ lace approximation (INLA). In a simulation study\, the proposed model cons
+ istently produces more accurate predictions and parameter estimates than m
+ odels based solely on weather-station observations or regression calibrati
+ on\, with the greatest gains occurring when observational data are sparse.
+  In the application to Philippine meteorological data\, the proposed data-
+ fusion model also outperforms these benchmark methods\, as demonstrated th
+ rough leave-group-out cross-validation.\n\nFull schedule and abstracts: ht
+ tps://macsi-seminars.github.io/
 URL:https://macsi-seminars.github.io/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
 END:VEVENT
 END:VCALENDAR
