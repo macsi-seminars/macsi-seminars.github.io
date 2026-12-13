@@ -1,35 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>/index.html</loc>
-    <lastmod>2026-07-07T09:40:33.809Z</lastmod>
+    <loc>/timetable.html</loc>
+    <lastmod>2026-12-13T17:47:02.567Z</lastmod>
   </url>
   <url>
-    <loc>/create_AY26-27_sem_2_timetable.html</loc>
-    <lastmod>2026-07-07T09:40:59.568Z</lastmod>
-  </url>
-  <url>
-    <loc>/create_AY25-26_sem_1_timetable.html</loc>
-    <lastmod>2025-12-08T14:13:16.949Z</lastmod>
-  </url>
-  <url>
-    <loc>/create_AY24-25_sem_1_timetable.html</loc>
-    <lastmod>2025-10-03T09:58:47.248Z</lastmod>
-  </url>
-  <url>
-    <loc>/create_AY23-24_sem_2_timetable.html</loc>
-    <lastmod>2025-10-03T09:54:42.275Z</lastmod>
-  </url>
-  <url>
-    <loc>/create_AY24-25_sem_2_timetable.html</loc>
-    <lastmod>2025-11-12T21:33:46.580Z</lastmod>
+    <loc>/download_seminar_schedule.html</loc>
+    <lastmod>2025-09-08T15:35:23.612Z</lastmod>
   </url>
   <url>
     <loc>/create_AY25-26_sem_2_timetable.html</loc>
     <lastmod>2026-07-07T09:43:23.143Z</lastmod>
   </url>
   <url>
-    <loc>/download_seminar_schedule.html</loc>
-    <lastmod>2025-09-08T15:35:23.612Z</lastmod>
+    <loc>/create_AY24-25_sem_2_timetable.html</loc>
+    <lastmod>2025-11-12T21:33:46.580Z</lastmod>
+  </url>
+  <url>
+    <loc>/create_AY23-24_sem_2_timetable.html</loc>
+    <lastmod>2025-10-03T09:54:42.275Z</lastmod>
+  </url>
+  <url>
+    <loc>/add-to-calendar.html</loc>
+    <lastmod>2026-12-13T16:41:38.139Z</lastmod>
+  </url>
+  <url>
+    <loc>/create_AY24-25_sem_1_timetable.html</loc>
+    <lastmod>2025-10-03T09:58:47.248Z</lastmod>
+  </url>
+  <url>
+    <loc>/create_AY25-26_sem_1_timetable.html</loc>
+    <lastmod>2025-12-08T14:13:16.949Z</lastmod>
+  </url>
+  <url>
+    <loc>/create_AY26-27_sem_2_timetable.html</loc>
+    <lastmod>2026-07-07T09:40:59.568Z</lastmod>
+  </url>
+  <url>
+    <loc>/index.html</loc>
+    <lastmod>2026-12-13T16:41:48.329Z</lastmod>
   </url>
 </urlset>

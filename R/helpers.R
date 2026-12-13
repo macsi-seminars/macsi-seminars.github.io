@@ -19,6 +19,9 @@ library(stringr)
 library(calendar)
 library(flextable)
 
+# which semester is current (edit R/current_semester.R each semester)
+source("R/current_semester.R")
+
 # general functions -------------------------------------------------------
 
 # Define a custom function to add ordinal suffix to days
@@ -210,38 +213,85 @@ create_icons_and_links <- function(seminars_pre, i){
 
 # create ics file for website ---------------------------------------------
 
-# read in the seminar series csv and build the events for a calendar.
+# Build the calendar (.ics) from a semester's timetable csv.
+# Open slots (presenter "Open") and rows whose time cannot be read are left out.
+# Times are written as local Irish time (floating time with
+# X-WR-TIMEZONE:Europe/Dublin), which is how the seminars are advertised.
 
 parse_seminar_times <- function(date, time){
   parse_date_time(
     paste(date, time),
-    orders = c("Y-m-d I:M p", "Y-m-d I p"),  # with and without minutes
-    tz = "Europe/Dublin"
+    orders = c("Y-m-d I:M p", "Y-m-d I p", "Y-m-d H:M"),  # 11am, 11:30am, 14:00
+    tz = "Europe/Dublin",
+    quiet = TRUE
   )}
 
-create_ics_seminar_series <- function(csv_path, ics_out){
-  df <- read_csv(csv_path, show_col_types = FALSE)
+# escape text as RFC 5545 requires (backslash, semicolon, comma, newline)
+ics_escape <- function(x){
+  x <- gsub("\\", "\\\\", x, fixed = TRUE)
+  x <- gsub(";", "\\;", x, fixed = TRUE)
+  x <- gsub(",", "\\,", x, fixed = TRUE)
+  gsub("\r?\n", "\\\\n", x)
+}
+
+# fold lines longer than 75 bytes, as RFC 5545 requires
+ics_fold <- function(line){
+  chars <- strsplit(line, "")[[1]]
+  out <- character(0); cur <- ""; limit <- 75
+  for (ch in chars) {
+    if (nchar(cur, type = "bytes") + nchar(ch, type = "bytes") > limit) {
+      out <- c(out, cur); cur <- " "; limit <- 75
+    }
+    cur <- paste0(cur, ch)
+  }
+  c(out, cur)
+}
+
+create_ics_seminar_series <- function(csv_path = current_semester_csv,
+                                      ics_out = "calendar/macsi-seminar-series.ics"){
+  df <- read_csv(csv_path, show_col_types = FALSE,
+                 col_types = cols(.default = col_character()))
+
   events <- df |>
-    rowwise() |>
-    mutate(
-      start_time = parse_seminar_times(date, time),
-      end_time = start_time + hours(1),
-      summary = str_squish(glue::glue(
-        "MACSI Seminar: Week no {week_no} given by {presenter}"
-      )),
-      description = str_squish(
-        "See seminar schedule and abstracts at https://macsi-seminars.github.io/"
-      ),
-      ev = ic_event(
-        start_time = start_time,
-        end_time = end_time,
-        summary = summary
-      )
-    ) |>
-    ungroup()
-  
-  ics <- events$ev
-  ics <- ics |> mutate(DESCRIPTION = events$description)
-  ical(ics) |> ic_write(file = ics_out)
-  cat("Wrote floating-time ICS to:", ics_out, "\n")
+    filter(!is.na(presenter),
+           !str_detect(str_trim(presenter), regex("^open$", ignore_case = TRUE))) |>
+    mutate(start_time = parse_seminar_times(date, time)) |>
+    filter(!is.na(start_time)) |>
+    mutate(end_time = start_time + hours(1))
+
+  stamp <- format(Sys.time(), "%Y%m%dT%H%M%SZ", tz = "UTC")
+
+  vevents <- unlist(lapply(seq_len(nrow(events)), function(i){
+    e <- events[i, ]
+    summary <- str_squish(glue("MACSI Seminar: Week no {e$week_no} given by {e$presenter}"))
+    title <- if (is.na(e$title)) "TBC" else str_squish(e$title)
+    description <- glue("Title: {title}\nSpeaker: {e$presenter}",
+                        if (!is.na(e$affiliation)) " ({e$affiliation})" else "",
+                        "\nSee seminar schedule and abstracts at https://macsi-seminars.github.io/")
+    c("BEGIN:VEVENT",
+      paste0("UID:macsi-seminar-", format(e$start_time, "%Y%m%dT%H%M"), "@macsi-seminars.github.io"),
+      paste0("DTSTAMP:", stamp),
+      paste0("DTSTART:", format(e$start_time, "%Y%m%dT%H%M%S")),
+      paste0("DTEND:", format(e$end_time, "%Y%m%dT%H%M%S")),
+      paste0("SUMMARY:", ics_escape(summary)),
+      paste0("DESCRIPTION:", ics_escape(description)),
+      "URL:https://macsi-seminars.github.io/",
+      "END:VEVENT")
+  }))
+
+  lines <- c("BEGIN:VCALENDAR",
+             "PRODID:-//MACSI//MACSI Seminar Series//EN",
+             "VERSION:2.0",
+             "CALSCALE:GREGORIAN",
+             "METHOD:PUBLISH",
+             "X-WR-CALNAME:MACSI Seminar Series",
+             "X-WR-TIMEZONE:Europe/Dublin",
+             vevents,
+             "END:VCALENDAR")
+  lines <- unlist(lapply(lines, ics_fold))
+
+  con <- file(ics_out, open = "wb")
+  writeBin(charToRaw(enc2utf8(paste0(paste(lines, collapse = "\r\n"), "\r\n"))), con)
+  close(con)
+  cat("Wrote", nrow(events), "events for", csv_path, "to", ics_out, "\n")
 }

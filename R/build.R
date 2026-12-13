@@ -56,9 +56,9 @@ create_timetable_csv(output_file, excel_sheet, excel_path)
 
 # create calendar ---------------------------------------------------------
 
-csv_path <- "./data/AY25-26_sem_2_timetable.csv"
-ics_out  <- "calendar/macsi-seminar-series.ics"
-create_ics_seminar_series(csv_path, ics_out)
+# The calendar always follows the current semester set in R/current_semester.R
+create_ics_seminar_series(csv_path = current_semester_csv,
+                          ics_out  = "calendar/macsi-seminar-series.ics")
 
 
 

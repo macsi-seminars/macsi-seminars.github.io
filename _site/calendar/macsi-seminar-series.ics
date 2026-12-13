@@ -1,104 +1,78 @@
 BEGIN:VCALENDAR
-PRODID:ATFutures/calendar
+PRODID:-//MACSI//MACSI Seminar Series//EN
 VERSION:2.0
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
+X-WR-CALNAME:MACSI Seminar Series
+X-WR-TIMEZONE:Europe/Dublin
 BEGIN:VEVENT
-UID:ical-3dc10789-94a1-4fff-9572-e0838737e26b
-DTSTART:20260129T110000
-DTEND:20260129T120000
-SUMMARY:MACSI Seminar: Week no 1 given by Eoin O’Brien
-DESCRIPTION:See seminar schedule and abstracts at https://macsi-seminars.github.io/
+UID:macsi-seminar-20261008T1100@macsi-seminars.github.io
+DTSTAMP:20261213T163759Z
+DTSTART:20261008T110000
+DTEND:20261008T120000
+SUMMARY:MACSI Seminar: Week no 5 given by Wasgner Barreto de Souza
+DESCRIPTION:Title: Generalised Linear Models Driven by Latent Processes: As
+ ymptotic Theory and Applications\nSpeaker: Wasgner Barreto de Souza (Unive
+ rsity College Dublin)\nSee seminar schedule and abstracts at https://macsi
+ -seminars.github.io/
+URL:https://macsi-seminars.github.io/
 END:VEVENT
 BEGIN:VEVENT
-UID:ical-9ab3a231-1f8d-46f5-b7c7-048ba64e6ac0
-DTSTART:20260210T000000
-DTEND:20260210T010000
-SUMMARY:MACSI Seminar: Week no 3 given by Finn Box
-DESCRIPTION:See seminar schedule and abstracts at https://macsi-seminars.github.io/
+UID:macsi-seminar-20261015T1100@macsi-seminars.github.io
+DTSTAMP:20261213T163759Z
+DTSTART:20261015T110000
+DTEND:20261015T120000
+SUMMARY:MACSI Seminar: Week no 6 given by Kate Finucane
+DESCRIPTION:Title: Missing data imputation using a truncated Gaussian infin
+ ite factor model with application to metabolomics data\nSpeaker: Kate Finu
+ cane (University of Limerick)\nSee seminar schedule and abstracts at https
+ ://macsi-seminars.github.io/
+URL:https://macsi-seminars.github.io/
 END:VEVENT
 BEGIN:VEVENT
-UID:ical-1b10d299-d91e-484c-88d7-3c1ec59adf33
-DTSTART:20260226T110000
-DTEND:20260226T120000
-SUMMARY:MACSI Seminar: Week no 5 given by Philip Pearce
-DESCRIPTION:See seminar schedule and abstracts at https://macsi-seminars.github.io/
+UID:macsi-seminar-20261029T1100@macsi-seminars.github.io
+DTSTAMP:20261213T163759Z
+DTSTART:20261029T110000
+DTEND:20261029T120000
+SUMMARY:MACSI Seminar: Week no 8 given by Marc Calvo Schwarzwalder
+DESCRIPTION:Title: Mathematical Modelling of Adsorption Columns State of th
+ e Art and Future Perspectives\nSpeaker: Marc Calvo Schwarzwalder (Universi
+ tat Politècnica de Catalunya)\nSee seminar schedule and abstracts at http
+ s://macsi-seminars.github.io/
+URL:https://macsi-seminars.github.io/
 END:VEVENT
 BEGIN:VEVENT
-UID:ical-aac34bf7-9d12-4ff3-9ba0-76fa3dd5dc38
-DTSTART:20260312T110000
-DTEND:20260312T120000
-SUMMARY:MACSI Seminar: Week no 7 given by Leah Keating
-DESCRIPTION:See seminar schedule and abstracts at https://macsi-seminars.github.io/
+UID:macsi-seminar-20261119T1100@macsi-seminars.github.io
+DTSTAMP:20261213T163759Z
+DTSTART:20261119T110000
+DTEND:20261119T120000
+SUMMARY:MACSI Seminar: Week no 11 given by Santiago Lamata Otín
+DESCRIPTION:Title: Viral Evolution and Epidemic Spreading: The Interplay of
+  Timescales\nSpeaker: Santiago Lamata Otín (University of Zaragoza)\nSee 
+ seminar schedule and abstracts at https://macsi-seminars.github.io/
+URL:https://macsi-seminars.github.io/
 END:VEVENT
 BEGIN:VEVENT
-UID:ical-3a24f20c-0450-4c07-b74a-65cadac5d4f1
-DTSTART:20260319T110000
-DTEND:20260319T120000
-SUMMARY:MACSI Seminar: Week no 8 given by Catherine Higgins
-DESCRIPTION:See seminar schedule and abstracts at https://macsi-seminars.github.io/
+UID:macsi-seminar-20261126T1100@macsi-seminars.github.io
+DTSTAMP:20261213T163759Z
+DTSTART:20261126T110000
+DTEND:20261126T120000
+SUMMARY:MACSI Seminar: Week no 12 given by Ivan Christov
+DESCRIPTION:Title: Soft channels\, asymptotics and a little Bayes\nSpeaker:
+  Ivan Christov (Purdue University)\nSee seminar schedule and abstracts at 
+ https://macsi-seminars.github.io/
+URL:https://macsi-seminars.github.io/
 END:VEVENT
 BEGIN:VEVENT
-UID:ical-8c49106e-24d5-4537-af0d-2f721a2fc696
-DTSTART:20260326T110000
-DTEND:20260326T120000
-SUMMARY:MACSI Seminar: Week no 9 given by Stuart Thomson
-DESCRIPTION:See seminar schedule and abstracts at https://macsi-seminars.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:ical-779212ce-19e1-491d-9763-cccdc0920fe3
-DTSTART:20260402T110000
-DTEND:20260402T120000
-SUMMARY:MACSI Seminar: Week no 10 given by Cornelius Fritz
-DESCRIPTION:See seminar schedule and abstracts at https://macsi-seminars.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:ical-b2505fe0-3d77-428b-9ae1-760470908617
-DTSTART:20260408T110000
-DTEND:20260408T120000
-SUMMARY:MACSI Seminar: Week no 11 given by Chris Howland
-DESCRIPTION:See seminar schedule and abstracts at https://macsi-seminars.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:ical-a0f2b791-956f-43d5-b3b7-ae17c8fc1a04
-DTSTART:20260409T000000
-DTEND:20260409T010000
-SUMMARY:MACSI Seminar: Week no 11 given by Michel Destrade
-DESCRIPTION:See seminar schedule and abstracts at https://macsi-seminars.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:ical-c2d2805d-71a3-497d-b900-2945748f8581
-DTSTART:20260416T110000
-DTEND:20260416T120000
-SUMMARY:MACSI Seminar: Week no 12 given by Carl Scarrott
-DESCRIPTION:See seminar schedule and abstracts at https://macsi-seminars.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:ical-4354d7b8-7eb4-4826-9b0c-4734774f3c47
-DTSTART:20260423T110000
-DTEND:20260423T120000
-SUMMARY:MACSI Seminar: Week no 13 given by Andrew Keane
-DESCRIPTION:See seminar schedule and abstracts at https://macsi-seminars.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:ical-d279af95-3bff-45b0-a78f-219b0010d75f
-DTSTART:20260430T150000
-DTEND:20260430T160000
-SUMMARY:MACSI Seminar: Week no 14 given by Florian Faucher
-DESCRIPTION:See seminar schedule and abstracts at https://macsi-seminars.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:ical-cfe6e34e-67c5-43a9-8153-53947f08d876
-DTSTART:20260513T110000
-DTEND:20260513T120000
-SUMMARY:MACSI Seminar: Week no 16 given by Alan Demlow
-DESCRIPTION:See seminar schedule and abstracts at https://macsi-seminars.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:ical-a129f731-8b9e-4b3b-8ed9-372da72b0398
-DTSTART:20260603T100000
-DTEND:20260603T110000
-SUMMARY:MACSI Seminar: Week no 19 given by Martine Barons
-DESCRIPTION:See seminar schedule and abstracts at https://macsi-seminars.github.io/
+UID:macsi-seminar-20261203T1100@macsi-seminars.github.io
+DTSTAMP:20261213T163759Z
+DTSTART:20261203T110000
+DTEND:20261203T120000
+SUMMARY:MACSI Seminar: Week no 13 given by Stephen Jun Villejo
+DESCRIPTION:Title: Bayesian Spatio-Temporal Fusion of Weather-Station Obser
+ vations and Numerical Weather Prediction Model Outputs in the Philippines\
+ nSpeaker: Stephen Jun Villejo (Imperial College London)\nSee seminar sched
+ ule and abstracts at https://macsi-seminars.github.io/
+URL:https://macsi-seminars.github.io/
 END:VEVENT
 END:VCALENDAR

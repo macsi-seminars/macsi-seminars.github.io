@@ -1,0 +1,54 @@
+---
+title: "MACSI Seminar Timetable"
+title-block-style: none
+toc: false
+page-layout: full
+search: false
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+<!--
+Printable timetable for the current semester, served at /timetable.
+It is not in the navigation bar. The semester shown is set in
+R/current_semester.R, so this page never needs editing.
+-->
+
+```{=html}
+<style>
+  /* this page shows only the logo and the timetable */
+  #quarto-header, .quarto-title-block, footer, #quarto-margin-sidebar { display: none !important; }
+  .print-heading { margin-top: 0.5rem; }
+  /* keep dates on one line */
+  table td:first-child, table th:first-child { white-space: nowrap; }
+  @page { size: A4 landscape; margin: 1cm; }
+  @media print {
+    html, body { height: auto !important; min-height: 0 !important; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #quarto-appendix, .nav-footer, #quarto-search-results { display: none !important; }
+    #quarto-content ~ * { display: none !important; }
+    main, #quarto-document-content { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+    /* smaller logo and text so a normal semester fits on one A4 landscape page */
+    img[alt="Seminar Series Logo"] { max-height: 60px !important; }
+    html { zoom: 0.9; }
+    #quarto-content { padding: 0 !important; margin: 0 !important; }
+    table { page-break-inside: auto; }
+    tr { page-break-inside: avoid; }
+  }
+</style>
+```
+
+```{r}
+source("R/helpers.R")
+seminars_pre <- read_csv(current_semester_csv)
+```
+
+## MACSI Seminar Series: `r current_semester_label` {.print-heading .unnumbered .unlisted}
+
+```{r}
+create_timetable(seminars_pre)
+```
+
+Abstracts and updates: <https://macsi-seminars.github.io/>
